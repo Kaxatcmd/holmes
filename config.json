@@ -1,0 +1,13 @@
+{
+    "app_name": "Holmes",
+    "version": "0.3.0",
+    "language": "en",
+    "language_pt": "pt",
+    "user_agent": "Holmes/0.3.0 (advanced python learning project)",
+    "themes": {
+        "History": ["Societies", "Civilizations", "Geopolitics"],
+        "Science": ["Medicine", "Astronomy", "Physics", "Chemistry"],
+        "Technology": ["Communications", "Industrial Revolutions", "Generative AI"]
+    }
+}
+
