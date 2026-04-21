@@ -182,8 +182,10 @@ class AIDetector:
             return -1.0
         try:
             # Limitar a ~512 tokens (aprox. 2000 caracteres)
+            # truncation=True garante que o modelo não excede o limite mesmo
+            # com textos em PT (onde BPE gera mais tokens por caracter especial)
             truncated = text[:2000]
-            result = self._hf_pipeline(truncated)[0]
+            result = self._hf_pipeline(truncated, truncation=True)[0]
             label = result['label']
             score = result['score']
             # LABEL_1 = IA, LABEL_0 = Humano
@@ -415,4 +417,5 @@ class AIDetector:
             'metrics'      : {},
             'stats'        : {},
             'sufficient'   : False
-        }
+        } 
+# "Fix: add truncation=True to hf_pipeline call"    line: 188    by: Hwgo Gwedez
